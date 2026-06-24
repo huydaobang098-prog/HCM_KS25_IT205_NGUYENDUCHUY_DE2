@@ -1,14 +1,14 @@
 
 class Students():
-    def __init__(self, id, name, thoery_score, practice_score, assignment_score, average_score, academic_type):
+    def __init__(self, id, name, thoery_score, practice_score, assignment_score):
         self.id = id
         self.name = name
         self.thoery_score = thoery_score
         self.practice_score = practice_score
         self.assignment_score = assignment_score
 
-        self.average_score = Students.callate_avarage()
-        self.academic_type = Students.classify_type()
+        self.average_score = Students.callate_avarage(self)
+        self.academic_type = Students.classify_type(self)
 
     def callate_avarage(self):
         return self.thoery_score * 0.4 + self.practice_score * 0.4 + self.assignment_score * 0.2
@@ -70,8 +70,9 @@ class StudentManager():
                     continue
             except ValueError:
                 print("Vui lòng nhập số nguyên!")
-        Student = [id, name, thoery_score, practice_score, assignment_score, Students.callate_avarage(), Students.classify_type()]
-        self.students.append(Student)
+        student = Students(id, name, thoery_score, practice_score, assignment_score)
+        print(student)
+        self.students.append(student)
         print("Thêm sinh viên thành công!")
     
     def show_all(self):
@@ -123,7 +124,7 @@ class StudentManager():
                 self.students[index].assignment_score = assignment_score
                 self.students[index].average_score = Students.callate_avarage()
                 self.students[index].academic_type = Students.classify_type()
-                print("Đã cập nhập thành công!")
+                print("Đã cập nhập điểm sinh viên thành công!")
                 return
             else: 
                 print("Không tìm thấy mã sinh viên")
