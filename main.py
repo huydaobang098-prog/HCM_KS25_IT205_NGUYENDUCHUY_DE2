@@ -193,8 +193,9 @@ def print_menu():
 """)
     
 def main():
+    manager = StudentManager()
     while True:
-        manager = StudentManager()
+        
         print_menu()
         choice = input("Nhập lựa chọn của bạn: ").strip()
         match choice:
